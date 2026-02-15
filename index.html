@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Prueba de Primos</title>
+<style>
+body{
+font-family:Arial;
+background:#111;
+color:white;
+text-align:center;
+padding-top:100px;
+}
+button{
+padding:15px 30px;
+margin:20px;
+font-size:20px;
+cursor:pointer;
+border:none;
+border-radius:10px;
+}
+.dif{
+font-size:18px;
+margin-bottom:10px;
+}
+.reiniciar{
+background:#00c3ff;
+color:black;
+font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h1>🧠 Prueba de Primos</h1>
+
+<div id="game"></div>
+
+<script>
+const game = document.getElementById("game");
+
+function botonReiniciar(){
+  return `<br><button class="reiniciar" onclick="pregunta1()">🔄 Reiniciar</button>`;
+}
+
+function pregunta1(){
+  game.innerHTML = `
+    <div class="dif">Dificultad: 🟢 MUY FÁCIL</div>
+    <h2>¿Cuántos robux tiene oli en Roblox?</h2>
+    <button onclick="correcto1()">0 R$</button>
+    <button onclick="incorrecto('0 R$')">1000 R$</button>
+  `;
+}
+
+function correcto1(){
+  game.innerHTML = `<h2 style="color:lime;">✅ Correcto</h2>`;
+  setTimeout(pregunta2,1200);
+}
+
+function pregunta2(){
+  game.innerHTML = `
+    <div class="dif">Dificultad: 🟡 FÁCIL</div>
+    <h2>¿En qué juego de Roblox es re bueno OLI?</h2>
+    <button onclick="incorrecto('Jenga del caos')">Murder Mystery 2</button>
+    <button onclick="correcto2()">Jenga del caos</button>
+  `;
+}
+
+function correcto2(){
+  game.innerHTML = `<h2 style="color:lime;">✅ Correcto</h2>`;
+  setTimeout(pregunta3,1200);
+}
+
+function pregunta3(){
+  game.innerHTML = `
+    <div class="dif">Dificultad: 🔴 DIFÍCIL</div>
+    <h2>¿Cuánta plata tenía oli el 15/2/2026?</h2>
+    <button onclick="incorrecto('4000$')">3500$</button>
+    <button onclick="correcto3()">4000$</button>
+  `;
+}
+
+function correcto3(){
+  game.innerHTML = `<h2 style="color:lime;">✅ Correcto</h2>`;
+  setTimeout(pregunta4,1200);
+}
+
+function pregunta4(){
+  game.innerHTML = `
+    <div class="dif">Dificultad: 🔵 SOLO LO SABEN LAS MADRES</div>
+    <h2>¿Qué signo soy?</h2>
+    <button onclick="correcto4()">Géminis</button>
+    <button onclick="incorrecto('Géminis')">Leo</button>
+  `;
+}
+
+function correcto4(){
+  game.innerHTML = `
+    <h2 style="color:lime;">🎉 ¡GANASTE TODO!</h2>
+    <p>Completaste la prueba completa.</p>
+    ${botonReiniciar()}
+  `;
+}
+
+function incorrecto(correcta){
+  game.innerHTML = `
+    <h2 style="color:red;">❌ Incorrecto</h2>
+    <p>La respuesta correcta era: ${correcta}</p>
+    ${botonReiniciar()}
+  `;
+}
+
+pregunta1();
+</script>
+
+</body>
+</html>
